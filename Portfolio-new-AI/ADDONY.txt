@@ -1,0 +1,81 @@
+PŘEHLED PŘIDANÝCH ADDONŮ A KNIHOVEN
+===================================
+
+ZÁKLAD
+------
+React 19          Knihovna pro tvorbu uživatelského rozhraní.
+Vite 8            Dev server a build nástroj (spouští se přes npm start).
+Tailwind CSS v4   Utility-first CSS, styly se píší přímo do tříd v JSX.
+Alias "@"         Zkratka pro složku src/, např. import "@/components/ui/button".
+
+
+UI A DESIGNOVÉ KNIHOVNY (přes registry, instalují se po jedné komponentě)
+-------------------------------------------------------------------------
+shadcn/ui         Základní UI komponenty (tlačítka, dialogy, formuláře...).
+                  Kód se kopíruje do projektu, takže ho lze libovolně upravit.
+                  Příklad: npx shadcn@latest add button
+
+Magic UI          Animované designové komponenty (marquee, text efekty...).
+                  Příklad: npx shadcn@latest add @magicui/marquee
+
+Aceternity UI     Moderní interaktivní komponenty (bento grid, 3D efekty...).
+                  Příklad: npx shadcn@latest add @aceternity/bento-grid
+
+React Bits        Kreativní animace a vizuální efekty (text, pozadí, kurzory).
+                  Příklad: npx shadcn@latest add @react-bits/SplitText-JS-CSS
+
+21st.dev          Knihovna prémiových komponent. Instaluje se přes Magic MCP
+                  (potřebuje API klíč) nebo přes URL komponenty:
+                  npx shadcn@latest add "https://21st.dev/r/<autor>/<komponenta>"
+
+
+ANIMACE A IKONY
+---------------
+Motion            Animační knihovna (dříve Framer Motion) pro přechody,
+                  scroll efekty a mikrointerakce.
+                  import { motion } from "motion/react"
+
+Lucide React      Sada čistých vektorových ikon.
+
+GSAP              ZATÍM NEPŘIDÁNO. Pokročilé timeline animace a scroll pinning.
+                  Přidat až bude potřeba (npm install gsap).
+
+Lenis             ZATÍM NEPŘIDÁNO. Plynulý (smooth) scroll.
+                  Přidat až bude potřeba (npm install lenis).
+
+
+ROZŠÍŘENÍ PRO CLAUDE CODE
+-------------------------
+Frontend Design   Plugin od Anthropic. Vede Clauda k originálnímu,
+                  nešablonovitému frontend designu. Nainstalován pro projekt.
+
+shadcn MCP        Claude umí hledat a vkládat komponenty z registrů shadcn
+                  (včetně Magic UI, Aceternity a React Bits).
+
+Context7 MCP      Claude si stáhne aktuální dokumentaci knihoven, takže
+                  nepoužívá zastaralé API.
+
+Playwright MCP    Claude ovládá prohlížeč: otevře web, udělá screenshot,
+                  zkontroluje desktop i mobilní zobrazení.
+
+21st.dev Magic MCP  ČEKÁ NA RUČNÍ KROK. Generování a vkládání komponent
+                  z 21st.dev. Potřebuje API klíč:
+                  1) klíč vygeneruj na https://21st.dev/magic/console
+                  2) npx @21st-dev/cli@latest install claude --api-key TVŮJ_KLÍČ
+                  Klíč nevkládej do .mcp.json (jde do gitu).
+
+
+SOUBORY KONFIGURACE
+-------------------
+CLAUDE.md         Designová pravidla a pokyny pro Clauda.
+components.json   Nastavení shadcn a registrů.
+.mcp.json         Seznam MCP serverů projektu.
+.claude/settings.json   Zapnuté pluginy projektu.
+vite.config.js    Konfigurace Vite, Tailwindu a aliasu @.
+jsconfig.json     Cesty pro editor (alias @).
+
+
+PŘÍKAZY
+-------
+npm start         Spustí dev server.
+npm run build     Produkční build.
