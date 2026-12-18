@@ -1,153 +1,75 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
-import { SplitHeading, Reveal } from "@/components/motion-kit";
+import { Magnetic, Marquee, Reveal } from "@/components/fx";
 
-/* UKÁZKOVÉ projekty – nahradit reálnými referencemi a screenshoty. */
-const projects = [
-  {
-    n: "01",
-    name: "Nordhaus",
-    type: "Web + rezervační systém",
-    year: "2026",
-    metric: "+212 % online rezervací",
-    bg: "bg-ink text-paper",
-    tone: "dark",
-    align: "md:col-span-11",
-  },
-  {
-    n: "02",
-    name: "Pekárna Zrno",
-    type: "E-shop + napojení na sklad",
-    year: "2025",
-    metric: "−9 h ruční práce týdně",
-    bg: "bg-lime text-ink",
-    tone: "lime",
-    align: "md:col-span-10 md:col-start-3",
-  },
-  {
-    n: "03",
-    name: "Lumen Advisory",
-    type: "Firemní web + automatizace leadů",
-    year: "2025",
-    metric: "3× rychlejší odpověď klientům",
-    bg: "bg-[#e1ded1] text-ink",
-    tone: "sand",
-    align: "md:col-span-11",
-  },
+const UP = "https://web-designs.cz/wp-content/uploads/";
+const PROJECTS = [
+  { name: "Carleon", tag: "Website design", url: "https://carleon.cz", img: `${UP}2025/03/Carleon-portfolio-1024x576.png` },
+  { name: "OK Recruitment", tag: "Website design", url: "https://okrecruitment.cz/", img: `${UP}2025/03/Portfolio-web-designs-1024x576.png` },
+  { name: "Goodflotila", tag: "Website design", url: "https://goodflotila.cz/", img: `${UP}2025/07/Portfolio-web-designs-1024x576.png` },
+  { name: "Robodrone", tag: "Website design", url: "https://robodrone.ai/", img: `${UP}2025/07/Portfolio-web-designs1-1024x576.png` },
+  { name: "Ukázky designu", tag: "Website design", url: "https://ukazka-designu.cz/", img: `${UP}2025/02/3-1024x576.png` },
+  { name: "Překlady", tag: "Vícejazyčný web", url: "https://stepannekut.eu/", img: `${UP}2025/02/5-1024x576.png` },
 ];
-
-/** Stylizovaný „screenshot“ složený z bloků, dokud nejsou reálné obrázky. */
-function MockScreen({ tone, name }) {
-  const dark = tone === "dark";
-  const line = dark ? "bg-paper" : "bg-ink";
-  return (
-    <div
-      className={`aspect-[16/10] w-full overflow-hidden border ${
-        dark ? "border-paper/30 bg-[#161614]" : "border-ink bg-paper"
-      }`}
-    >
-      <div className={`flex items-center gap-1.5 border-b px-3 py-2 ${dark ? "border-paper/20" : "border-ink/30"}`}>
-        {[0, 1, 2].map((d) => (
-          <span key={d} className={`size-2 rounded-full ${line} opacity-60`} />
-        ))}
-        <span className="ml-3 h-3 flex-1 max-w-48 border border-current opacity-30" />
-      </div>
-      <div className="grid h-[calc(100%-2.1rem)] grid-cols-12 gap-3 p-4 md:p-6">
-        <div className="col-span-7 flex flex-col justify-between">
-          <div>
-            <div className={`mb-3 h-2 w-16 ${line} opacity-50`} />
-            <p className={`text-[clamp(1.4rem,4.2vw,3.8rem)] font-semibold leading-[0.92] tracking-[-0.04em] ${dark ? "text-paper" : "text-ink"}`}>
-              {name}
-              <span className={dark ? "text-lime" : ""}>.</span>
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <span className={`h-6 w-20 md:h-8 md:w-28 ${dark ? "bg-lime" : "bg-ink"}`} />
-            <span className={`h-6 w-14 border md:h-8 md:w-20 ${dark ? "border-paper/60" : "border-ink"}`} />
-          </div>
-        </div>
-        <div className="col-span-5 grid grid-rows-3 gap-3">
-          <div className={`row-span-2 ${dark ? "bg-lime" : tone === "lime" ? "bg-ink" : "bg-lime"}`} />
-          <div className={`border ${dark ? "border-paper/40" : "border-ink"} grid place-items-center`}>
-            <span className={`h-1.5 w-1/2 ${line} opacity-40`} />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Project({ p, i }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["8%", "-8%"]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.92, 1, 0.96]);
-
-  return (
-    <article ref={ref} className="grid md:grid-cols-12">
-      <motion.a
-        href="#kontakt"
-        aria-label={`Projekt ${p.name}`}
-        className={`group relative block overflow-hidden ${p.bg} ${p.align} ${i % 2 ? "md:justify-self-end" : ""}`}
-        initial={{ clipPath: "inset(12% 8% 12% 8%)", opacity: 0 }}
-        whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <div className="p-5 md:p-14">
-          <motion.div style={{ y, scale }} className="transition-transform duration-700 ease-out-expo group-hover:[transform:translateY(-2%)_scale(1.015)]">
-            <MockScreen tone={p.tone} name={p.name} />
-          </motion.div>
-        </div>
-        <div className="flex items-end justify-between gap-6 px-5 pb-6 md:px-14 md:pb-10">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-70">
-              {p.n} / {p.type} / {p.year}
-            </p>
-            <h3 className="mt-2 text-4xl font-semibold tracking-[-0.035em] md:text-7xl">{p.name}</h3>
-          </div>
-          <div className="flex shrink-0 flex-col items-end gap-3 text-right">
-            <span className="hidden max-w-[16ch] text-sm leading-tight sm:block">{p.metric}</span>
-            <span className="grid size-12 place-items-center rounded-full border border-current transition-all duration-500 group-hover:rotate-45 group-hover:bg-paper group-hover:text-ink md:size-16">
-              <ArrowUpRight className="size-5 md:size-6" strokeWidth={1.5} />
-            </span>
-          </div>
-        </div>
-      </motion.a>
-    </article>
-  );
-}
+const TECH = ["WordPress", "HTML", "CSS", "JavaScript", "React", "SASS", "Bootstrap", "Git", "TypeScript", "Umělá inteligence"];
 
 export default function Work() {
   return (
-    <section id="prace" className="border-t border-ink bg-paper py-28 md:py-40">
-      <div className="mx-auto max-w-[1500px] px-5 md:px-10">
-        <div className="grid gap-8 md:grid-cols-12">
-          <Reveal className="font-mono text-[11px] uppercase tracking-[0.14em] text-mute md:col-span-3">
-            (02) Vybrané projekty
+    <section id="portfolio" className="bg-surface pt-20 md:pt-28">
+      <div className="wrap">
+        <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-center">
+          <div>
+            <Reveal><h2 className="title text-gradient">Objevte naši práci</h2></Reveal>
+            <Reveal delay={0.1}>
+              <p className="mt-5 max-w-md text-[17px] leading-7 text-ink/75">
+                Některé z našich nedávných projektů. Každý projekt je jedinečný s individuálním designem, který splňuje potřeby zákazníka.
+              </p>
+            </Reveal>
+          </div>
+          <Reveal delay={0.15}>
+            <Magnetic strength={0.2}>
+              <a
+                href="#contact"
+                data-cursor=""
+                className="btn-ring flex size-36 flex-col items-center justify-center rounded-full text-center text-sm font-bold uppercase leading-tight transition-[filter] hover:brightness-125"
+              >
+                Dej nám
+                <br />
+                vědět
+                <span aria-hidden="true" className="mt-1 text-pink">↗</span>
+              </a>
+            </Magnetic>
           </Reveal>
-          <SplitHeading
-            lines={["Práce, která mluví", "výsledky."]}
-            className="text-4xl font-semibold leading-[0.98] tracking-[-0.035em] md:col-span-9 md:text-7xl"
-          />
         </div>
 
-        <div className="mt-16 flex flex-col gap-12 md:mt-24 md:gap-24">
-          {projects.map((p, i) => (
-            <Project key={p.n} p={p} i={i} />
+        <ul className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {PROJECTS.map((p, i) => (
+            <li key={p.name}>
+              <Reveal delay={(i % 3) * 0.08} y={40}>
+                <a href={p.url} target="_blank" rel="noreferrer" className="group block" aria-label={`${p.name} – otevřít web`}>
+                  <div className="relative aspect-[357/220] overflow-hidden bg-bg">
+                    <img
+                      src={p.img}
+                      alt={`Náhled webu ${p.name}`}
+                      loading="lazy"
+                      className="size-full object-cover transition-transform duration-700 ease-out-expo group-hover:scale-[1.06]"
+                    />
+                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-violet/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  </div>
+                  <div className="mt-4 flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="text-2xl font-semibold leading-tight">{p.name}</h3>
+                      <p className="mt-1 text-base text-ink/70">{p.tag}</p>
+                    </div>
+                    <span aria-hidden="true" className="mt-1 text-lg transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-pink">↗</span>
+                  </div>
+                </a>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
+      </div>
 
-        <Reveal className="mt-14 flex items-center justify-between border-t border-ink pt-6">
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-mute">
-            Ukázkové projekty, reference doplníme
-          </span>
-          <a href="#kontakt" className="group inline-flex items-center gap-2 underline underline-offset-8">
-            Chci podobný výsledek
-            <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        </Reveal>
+      <div className="mt-20 border-t border-line py-6 text-sm font-semibold uppercase tracking-widest text-ink/40 md:mt-28">
+        <Marquee items={TECH} reverse speed={60} />
       </div>
     </section>
   );

@@ -1,46 +1,79 @@
-import { ArrowUpRight } from "lucide-react";
-import { SplitHeading, Reveal, Magnetic } from "@/components/motion-kit";
+import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { EASE, Magnetic, Reveal } from "@/components/fx";
+import { Logo, NAV } from "@/components/Header";
+import { SocialLinks } from "@/sections/About";
+
+const UP = "https://web-designs.cz/wp-content/uploads/2025/02/";
+
+const FIELDS = [
+  { name: "name", label: "Celé jméno", type: "text", autoComplete: "name" },
+  { name: "email", label: "Email", type: "email", autoComplete: "email" },
+  { name: "subject", label: "Předmět zprávy", type: "text" },
+];
+
+const inputCls =
+  "w-full rounded border border-line bg-surface px-4 text-base text-ink outline-none transition-colors placeholder:text-mute focus:border-violet";
 
 export default function Contact() {
+  const [sent, setSent] = useState(false);
+
   return (
-    <footer id="kontakt" className="bg-lime text-ink">
-      <div className="mx-auto max-w-[1500px] px-5 pb-8 pt-24 md:px-10 md:pt-36">
-        <Reveal className="font-mono text-[11px] uppercase tracking-[0.14em]">(05) Kontakt</Reveal>
+    <>
+      <section id="contact" className="section relative overflow-hidden bg-surface">
+        <div aria-hidden="true" className="drift pointer-events-none absolute -right-[15%] bottom-0 size-[60vw] max-w-[800px] [background:radial-gradient(closest-side,rgb(140_50_200/0.2),transparent)]" />
+        <div className="wrap relative grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <Reveal><h2 className="title text-gradient">Přemýšlíte o nějakém projektu?</h2></Reveal>
+            <Reveal delay={0.15} className="mt-10 hidden lg:block">
+              <img src={`${UP}png-transparent-envelope-no-limit-adventures-paper-adhesive-tape-mail-night-club-miscellaneous-purple-angle-removebg-preview.png`} alt="" aria-hidden="true" loading="lazy" className="w-full max-w-[360px]" />
+            </Reveal>
+          </div>
 
-        <SplitHeading
-          lines={["Pojďme postavit", "něco dobrého."]}
-          className="mt-6 text-[clamp(3rem,11vw,11rem)] font-semibold leading-[0.88] tracking-[-0.05em]"
-        />
-
-        <div className="mt-14 grid items-end gap-10 md:mt-24 md:grid-cols-12">
-          <Reveal className="md:col-span-5">
-            <p className="max-w-sm text-lg leading-snug">
-              Popište nám, co potřebujete. Ozveme se do 24 hodin s nezávaznou představou
-              řešení a odhadem.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1} className="md:col-span-5 md:col-start-8">
-            <Magnetic>
-              <a
-                href="mailto:ahoj@kubex.cz"
-                className="group inline-flex items-center gap-4 bg-ink px-7 py-5 text-xl text-paper transition-colors duration-300 hover:bg-paper hover:text-ink md:text-3xl"
-              >
-                ahoj@kubex.cz
-                <ArrowUpRight className="size-6 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 md:size-8" />
-              </a>
-            </Magnetic>
-          </Reveal>
+          <div>
+            <AnimatePresence mode="wait">
+              {sent ? (
+                <motion.div key="ok" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: EASE }} role="status" className="rounded border border-line bg-bg p-10">
+                  <p className="text-2xl font-bold text-gradient">Děkujeme!</p>
+                  <p className="mt-3 text-ink/75">Zpráva je připravená. Ozveme se vám co nejdřív.</p>
+                </motion.div>
+              ) : (
+                <motion.form key="form" exit={{ opacity: 0, y: -16 }} onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="space-y-4">
+                  {FIELDS.map((f) => (
+                    <div key={f.name}>
+                      <label htmlFor={f.name} className="sr-only">{f.label}</label>
+                      <input id={f.name} name={f.name} type={f.type} autoComplete={f.autoComplete} placeholder={f.label} required className={`${inputCls} h-14`} />
+                    </div>
+                  ))}
+                  <div>
+                    <label htmlFor="message" className="sr-only">Napište svou zprávu</label>
+                    <textarea id="message" name="message" rows={6} placeholder="Napište svou zprávu" required className={`${inputCls} resize-none py-4`} />
+                  </div>
+                  <Magnetic>
+                    <button type="submit" className="inline-flex h-12 items-center gap-2 rounded-full bg-gradient-brand px-8 text-[15px] font-semibold text-white transition-[filter] hover:brightness-125">
+                      Odeslat zprávu <span aria-hidden="true" className="text-xs">↗</span>
+                    </button>
+                  </Magnetic>
+                </motion.form>
+              )}
+            </AnimatePresence>
+          </div>
         </div>
+      </section>
 
-        <div className="mt-24 flex flex-col gap-4 border-t border-ink pt-6 font-mono text-[11px] uppercase tracking-[0.14em] md:mt-36 md:flex-row md:items-center md:justify-between">
-          <span>© {new Date().getFullYear()} Kubex. Všechna práva vyhrazena.</span>
-          <nav aria-label="Odkazy v patičce" className="flex gap-6">
-            <a href="#" className="underline-offset-4 hover:underline">LinkedIn</a>
-            <a href="#" className="underline-offset-4 hover:underline">Instagram</a>
-            <a href="#top" className="underline-offset-4 hover:underline">Nahoru ↑</a>
+      <footer className="border-t border-violet/30 bg-bg">
+        <div className="wrap flex flex-col items-center justify-between gap-8 py-10 md:flex-row">
+          <Logo small />
+          <nav aria-label="Patička" className="flex flex-wrap justify-center gap-x-8 gap-y-3">
+            {NAV.map((n) => <a key={n.href} href={n.href} className="link-u text-[15px] text-ink/75 hover:text-ink">{n.label}</a>)}
           </nav>
+          <SocialLinks />
         </div>
-      </div>
-    </footer>
+        <div className="wrap flex flex-col items-center justify-between gap-3 pb-8 text-sm text-ink/70 sm:flex-row">
+          <span>Web-designs since 2018 © All rights reserved</span>
+          <a href="#top" className="link-u hover:text-ink">Nahoru ↑</a>
+        </div>
+      </footer>
+    </>
   );
 }
