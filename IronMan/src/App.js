@@ -10,6 +10,7 @@ import RunPage from "./pages/run/RunPage";
 import SwimPage from "./pages/swim/SwimPage";
 import FitkoPage from "./pages/fitko/FitkoPage";
 import FoodPage from "./pages/food/FoodPage";
+import HistoryPage from "./pages/history/HistoryPage";
 import QuotesPage from "./pages/quotes/QuotesPage";
 import { QuotesProvider } from "./quotes/QuotesContext";
 import DailyQuote from "./quotes/DailyQuote";
@@ -23,6 +24,7 @@ const sections = [
   { path: "/swim", element: <SwimPage /> },
   { path: "/fitko", element: <FitkoPage /> },
   { path: "/food", element: <FoodPage /> },
+  { path: "/historie", element: <HistoryPage /> },
   { path: "/quotes", element: <QuotesPage /> },
 ];
 

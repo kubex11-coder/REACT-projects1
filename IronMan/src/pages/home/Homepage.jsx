@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import { FaRunning, FaSwimmer, FaDumbbell, FaUtensils } from "react-icons/fa";
+import { useAuth } from "../../auth/AuthContext";
+import { usePlanMeta } from "../../plans/PlansContext";
+import EditableText from "../../components/EditableText";
 import runImg from "../../images/run.jpg";
 import swimImg from "../../images/swim.jpg";
 import fitkoImg from "../../images/fitko.jpg";
@@ -14,8 +17,24 @@ const tiles = [
 ];
 
 function Homepage() {
+  const { user } = useAuth();
+  const [meta, updateMeta] = usePlanMeta("home");
+  const period = meta.period || "";
+
   return (
     <main className="home">
+      {user && (
+        <div className="home__period">
+          <span className="home__period-label">Období:</span>
+          <EditableText
+            value={period}
+            original={period}
+            placeholder="doplň období"
+            className="home__period-value"
+            onSave={(text) => updateMeta("period", text || null)}
+          />
+        </div>
+      )}
       <div className="home__tiles">
         {tiles.map(({ title, icon: Icon, href, image, position }) => (
           <Link key={title} to={href} className="tile">
@@ -32,6 +51,11 @@ function Homepage() {
           </Link>
         ))}
       </div>
+      {user && (
+        <Link to="/historie" className="home__history">
+          Historie výsledků
+        </Link>
+      )}
     </main>
   );
 }
